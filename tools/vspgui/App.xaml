@@ -1,0 +1,14 @@
+<Application x:Class="VspGui.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <SolidColorBrush x:Key="PageBackgroundBrush" Color="#F5F7FA" />
+        <SolidColorBrush x:Key="PanelBackgroundBrush" Color="#FFFFFF" />
+        <SolidColorBrush x:Key="BorderBrushSoft" Color="#D8DEE8" />
+        <SolidColorBrush x:Key="TextPrimaryBrush" Color="#18202B" />
+        <SolidColorBrush x:Key="TextMutedBrush" Color="#637083" />
+        <SolidColorBrush x:Key="AccentBrush" Color="#0F766E" />
+        <SolidColorBrush x:Key="DangerBrush" Color="#B42318" />
+    </Application.Resources>
+</Application>

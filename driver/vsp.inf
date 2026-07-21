@@ -1,0 +1,61 @@
+; Development INF for VspDriver.
+; This package is intended for local test-signed driver development.
+
+[Version]
+Signature="$WINDOWS NT$"
+Class=Ports
+ClassGuid={4D36E978-E325-11CE-BFC1-08002BE10318}
+Provider=%ManufacturerName%
+DriverVer=06/27/2026,0.1.0.0
+CatalogFile=VspDriver.cat
+PnpLockdown=1
+
+[Manufacturer]
+%ManufacturerName%=Standard,NTamd64
+
+[Standard.NTamd64]
+%DeviceDescription%=VspDriver_Install, Root\VspDriver
+
+[DestinationDirs]
+DefaultDestDir=12
+VspDriver_CopyFiles=12
+
+[SourceDisksNames]
+1=%DiskName%,,,
+
+[SourceDisksFiles]
+VspDriver.sys=1
+
+[VspDriver_Install.NT]
+CopyFiles=VspDriver_CopyFiles
+AddReg=VspDriver_AddReg
+
+[VspDriver_CopyFiles]
+VspDriver.sys
+
+[VspDriver_AddReg]
+HKR,,PortName,0x00000000,%ControlPortName%
+HKR,,FriendlyName,0x00000000,%DeviceDescription%
+
+[VspDriver_Install.NT.Services]
+AddService=VspDriver,0x00000002,VspDriver_Service
+
+[VspDriver_Service]
+DisplayName=%ServiceDisplayName%
+ServiceType=1
+StartType=3
+ErrorControl=1
+ServiceBinary=%12%\VspDriver.sys
+
+[VspDriver_Install.NT.Wdf]
+KmdfService=VspDriver,VspDriver_Wdf
+
+[VspDriver_Wdf]
+KmdfLibraryVersion=1.15
+
+[Strings]
+ManufacturerName="Local Development"
+DeviceDescription="Virtual Serial Port Pair"
+ServiceDisplayName="Virtual Serial Port Pair Driver"
+DiskName="VspDriver Installation Disk"
+ControlPortName="VspControl"
